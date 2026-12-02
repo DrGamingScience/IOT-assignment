@@ -37,13 +37,15 @@ Kiểm thử trên máy tính chạy trực tiếp logic của sketch với đ�
 
 Gửi thử JSON từ máy tính tới API ThingSpeak với khóa mẫu sai nhận HTTP `400` và body `0`. Sketch ưu tiên phân loại theo mã HTTP, nên đây là lỗi `[CLIENT]`. Nhánh `[REJECTED]` được kiểm tra riêng bằng phản hồi giả lập HTTP `200` có body `0`.
 
-Wokwi đã biên dịch sketch cho ESP32 và khởi động mô phỏng. Hai link trên mở được khi chưa đăng nhập. Phép thử gửi dữ liệu thật và ảnh kết quả đang chờ nhập Write API Key vào phiên mô phỏng.
+Wokwi đã biên dịch sketch cho ESP32 và khởi động mô phỏng. Hai link trên mở được khi chưa đăng nhập. Lần chạy trực tiếp xác nhận PIR phát hiện cạnh lên và DHT22 đọc lỗi thì chương trình bỏ qua POST. Sau đó sơ đồ được chuyển sang ESP32 DevKitC v4 với các chân GPIO tương ứng. Phép thử gửi thành công và ảnh biểu đồ đang chờ kiểm tra lại với sơ đồ mới.
+
+![Serial Monitor của Wokwi ghi nhận DHT22 đọc lỗi và bỏ qua POST](anh/wokwi-loi-dht22.png)
 
 ## Chạy trên Wokwi
 
 1. Mở link project Wokwi ở đầu báo cáo. Project đã có [`sketch.ino`](sketch.ino), [`diagram.json`](diagram.json) và các thư viện trong [`libraries.txt`](libraries.txt).
 2. Trong tài khoản ThingSpeak sở hữu kênh, mở **API Keys → Write API Key** để lấy mã của kênh.
-3. Bấm **Start Simulation**. Khi chương trình yêu cầu khóa, nhập khóa vào terminal Serial Monitor rồi nhấn Enter. Khóa chỉ lưu trong RAM trong phiên chạy. Chờ dòng `POST ... -> 200` kèm `entry_id`, đổi nhiệt độ và độ ẩm của DHT22, rồi bấm **Simulate Motion** trên PIR.
+3. Bấm **Start Simulation**. Khi chương trình yêu cầu khóa, gõ 16 ký tự vào terminal Serial Monitor rồi nhấn Enter. Wokwi có thể xử lý thao tác dán khác với thao tác gõ. Khóa chỉ lưu trong RAM trong phiên chạy. Chờ dòng `POST ... -> 200` kèm `entry_id`, đổi nhiệt độ và độ ẩm của DHT22, rồi bấm **Simulate Motion** trên PIR.
 4. Mở **Public View** của kênh để xem ba biểu đồ. Chụp Serial Monitor sau khi có các lần gửi định kỳ và theo sự kiện. Chụp biểu đồ khi thấy dữ liệu thay đổi. Mở link project Wokwi và link kênh ở cửa sổ ẩn danh để kiểm tra quyền xem.
 
 Tài liệu tham chiếu [ThingSpeak Write Data](https://www.mathworks.com/help/thingspeak/writedata.html), [Wokwi Serial Monitor](https://docs.wokwi.com/guides/serial-monitor) và [Wokwi ESP32 Wi-Fi](https://docs.wokwi.com/guides/esp32-wifi).

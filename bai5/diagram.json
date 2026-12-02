@@ -3,22 +3,22 @@
   "author": "Bai 5 IoT",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-devkit-v1", "id": "esp", "top": 14.3, "left": -91, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 14.3, "left": -91, "attrs": {} },
     { "type": "wokwi-dht22", "id": "dht", "top": -57.3, "left": 52.2, "attrs": {} },
     { "type": "wokwi-pir-motion-sensor", "id": "pir", "top": -39.2, "left": 170.6, "attrs": {} },
     { "type": "wokwi-led", "id": "led", "top": 92.4, "left": -160.6, "attrs": { "color": "red" } },
     { "type": "wokwi-resistor", "id": "r1", "top": 159.5, "left": -157.8, "rotate": 90, "attrs": { "value": "220" } }
   ],
   "connections": [
-    ["esp:TX0", "$serialMonitor:RX", "", []],
-    ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["esp:TX", "$serialMonitor:RX", "", []],
+    ["esp:RX", "$serialMonitor:TX", "", []],
     ["esp:3V3", "dht:VCC", "red", []],
-    ["esp:D15", "dht:SDA", "green", []],
+    ["esp:15", "dht:SDA", "green", []],
     ["esp:GND.1", "dht:GND", "black", []],
     ["esp:3V3", "pir:VCC", "red", []],
-    ["esp:D12", "pir:OUT", "blue", []],
+    ["esp:12", "pir:OUT", "blue", []],
     ["esp:GND.1", "pir:GND", "black", []],
-    ["esp:D32", "led:A", "orange", []],
+    ["esp:32", "led:A", "orange", []],
     ["led:C", "r1:1", "black", []],
     ["r1:2", "esp:GND.2", "black", []]
   ],
