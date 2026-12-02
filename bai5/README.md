@@ -37,7 +37,7 @@ Kiểm thử trên máy tính chạy trực tiếp logic của sketch với đ�
 
 Gửi thử JSON từ máy tính tới API ThingSpeak với khóa mẫu sai nhận HTTP `400` và body `0`. Sketch ưu tiên phân loại theo mã HTTP, nên đây là lỗi `[CLIENT]`. Nhánh `[REJECTED]` được kiểm tra riêng bằng phản hồi giả lập HTTP `200` có body `0`.
 
-Đã kiểm tra link Wokwi và dữ liệu cấu hình kênh ThingSpeak từ phiên không đăng nhập. Chờ chạy mô phỏng với Write API Key của kênh để ghi dữ liệu và chụp ảnh Serial Monitor cùng biểu đồ.
+Wokwi đã biên dịch sketch cho ESP32 và khởi động mô phỏng. Hai link trên mở được khi chưa đăng nhập. Phép thử gửi dữ liệu thật và ảnh kết quả đang chờ nhập Write API Key vào phiên mô phỏng.
 
 ## Chạy trên Wokwi
 
