@@ -2,6 +2,9 @@
 
 **Phần 2 · Bài tập cá nhân**
 
+- [Project mô phỏng Wokwi](https://wokwi.com/projects/482310331183497217)
+- [Kênh ThingSpeak công khai, mã 3606907](https://thingspeak.mathworks.com/channels/3606907)
+
 ## Mô hình và mã nguồn
 
 ESP32 đo nhiệt độ và độ ẩm bằng DHT22, đọc chuyển động từ PIR và bật LED theo mức tín hiệu PIR. ESP32 dùng Wi-Fi `Wokwi-GUEST` và ArduinoJson 7 để gửi yêu cầu POST tới `https://api.thingspeak.com/update.json` với `Content-Type: application/json`.
@@ -34,12 +37,12 @@ Kiểm thử trên máy tính chạy trực tiếp logic của sketch với đ�
 
 Gửi thử JSON từ máy tính tới API ThingSpeak với khóa mẫu sai nhận HTTP `400` và body `0`. Sketch ưu tiên phân loại theo mã HTTP, nên đây là lỗi `[CLIENT]`. Nhánh `[REJECTED]` được kiểm tra riêng bằng phản hồi giả lập HTTP `200` có body `0`.
 
-Link Wokwi, link kênh ThingSpeak công khai và ảnh Serial Monitor/biểu đồ sẽ được bổ sung sau khi chạy trên tài khoản cá nhân.
+Đã kiểm tra link Wokwi và dữ liệu cấu hình kênh ThingSpeak từ phiên không đăng nhập. Chờ chạy mô phỏng với Write API Key của kênh để ghi dữ liệu và chụp ảnh Serial Monitor cùng biểu đồ.
 
 ## Chạy trên Wokwi
 
-1. Tạo một project **ESP32 DevKit v1**. Chép [`sketch.ino`](sketch.ino) và [`diagram.json`](diagram.json) vào hai tab tương ứng. Thêm hai thư viện trong [`libraries.txt`](libraries.txt) bằng Library Manager hoặc chép nội dung vào tab đó.
-2. Tạo kênh ThingSpeak cho bài thực hành, đặt tên Field 1–3 theo bảng và bật chế độ công khai tại **Sharing**. Lấy mã ở **API Keys → Write API Key**.
+1. Mở link project Wokwi ở đầu báo cáo. Project đã có [`sketch.ino`](sketch.ino), [`diagram.json`](diagram.json) và các thư viện trong [`libraries.txt`](libraries.txt).
+2. Trong tài khoản ThingSpeak sở hữu kênh, mở **API Keys → Write API Key** để lấy mã của kênh.
 3. Bấm **Start Simulation**. Khi chương trình yêu cầu khóa, nhập khóa vào terminal Serial Monitor rồi nhấn Enter. Khóa chỉ lưu trong RAM trong phiên chạy. Chờ dòng `POST ... -> 200` kèm `entry_id`, đổi nhiệt độ và độ ẩm của DHT22, rồi bấm **Simulate Motion** trên PIR.
 4. Mở **Public View** của kênh để xem ba biểu đồ. Chụp Serial Monitor sau khi có các lần gửi định kỳ và theo sự kiện. Chụp biểu đồ khi thấy dữ liệu thay đổi. Mở link project Wokwi và link kênh ở cửa sổ ẩn danh để kiểm tra quyền xem.
 
