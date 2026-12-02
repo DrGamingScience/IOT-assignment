@@ -37,7 +37,14 @@ Kiểm thử trên máy tính chạy trực tiếp logic của sketch với đ�
 
 Gửi thử JSON từ máy tính tới API ThingSpeak với khóa mẫu sai nhận HTTP `400` và body `0`. Sketch ưu tiên phân loại theo mã HTTP, nên đây là lỗi `[CLIENT]`. Nhánh `[REJECTED]` được kiểm tra riêng bằng phản hồi giả lập HTTP `200` có body `0`.
 
-Wokwi đã biên dịch sketch cho ESP32 và khởi động mô phỏng. Hai link trên mở được khi chưa đăng nhập. Lần chạy trực tiếp xác nhận PIR phát hiện cạnh lên và DHT22 đọc lỗi thì chương trình bỏ qua POST. Sau đó sơ đồ được chuyển sang ESP32 DevKitC v4 với các chân GPIO tương ứng. Phép thử gửi thành công và ảnh biểu đồ đang chờ kiểm tra lại với sơ đồ mới.
+Wokwi đã biên dịch sketch cho ESP32 DevKitC v4. Hai link trên mở được khi chưa đăng nhập. Khi DHT22 đọc lỗi với sơ đồ ban đầu, chương trình bỏ qua POST như ảnh bên dưới. Kết quả chạy trực tiếp với sơ đồ đã sửa:
+
+| Ca thử trên Wokwi | Kết quả trên Serial Monitor và ThingSpeak |
+| --- | --- |
+| Gửi định kỳ với mức mặc định | POST nhận HTTP `200`. ThingSpeak lưu bản ghi `entry_id=1` lúc 23:28:58 ngày 02/12/2026 (UTC+7), với nhiệt độ 24 °C, độ ẩm 40% và `motion=0`. |
+| Đổi DHT22 sang 39,2 °C và 66%, rồi kích hoạt PIR | LED sáng, Serial báo cạnh lên và gửi yêu cầu có `field3=1`. Kết nối của lần gửi đó trả `-1` và chương trình in `[TRANSPORT] connection refused`. Chưa xác nhận được bản ghi PIR thành công trên kênh. |
+
+Đối chiếu bản ghi định kỳ qua [API đọc công khai của kênh](https://api.thingspeak.com/channels/3606907/feeds/1.json). Ảnh biểu đồ và ảnh Serial Monitor có bản tin thành công còn thiếu.
 
 ![Serial Monitor của Wokwi ghi nhận DHT22 đọc lỗi và bỏ qua POST](anh/wokwi-loi-dht22.png)
 
