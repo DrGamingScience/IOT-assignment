@@ -41,12 +41,21 @@ Wokwi đã biên dịch sketch cho ESP32 DevKitC v4. Hai link trên mở đượ
 
 | Ca thử trên Wokwi | Kết quả trên Serial Monitor và ThingSpeak |
 | --- | --- |
-| Gửi định kỳ với mức mặc định | POST nhận HTTP `200`. ThingSpeak lưu bản ghi `entry_id=1` lúc 23:28:58 ngày 02/12/2026 (UTC+7), với nhiệt độ 24 °C, độ ẩm 40% và `motion=0`. |
-| Đổi DHT22 sang 39,2 °C và 66%, rồi kích hoạt PIR | LED sáng, Serial báo cạnh lên và gửi yêu cầu có `field3=1`. Kết nối của lần gửi đó trả `-1` và chương trình in `[TRANSPORT] connection refused`. Chưa xác nhận được bản ghi PIR thành công trên kênh. |
+| Gửi định kỳ với mức mặc định | HTTP `200`, bản ghi `entry_id=1` lúc 23:28:58 với 24 °C, độ ẩm 40% và `motion=0`. |
+| Đổi DHT22 sang 39,2 °C và 66%, rồi kích hoạt PIR | LED sáng và Serial báo cạnh lên. Lần đầu gateway Wokwi mất kết nối và Serial in `-1 [TRANSPORT] connection refused`. Sau khi khởi động lại mô phỏng, POST theo sự kiện nhận HTTP `200` và ThingSpeak lưu `entry_id=2` lúc 23:47:44 với `motion=1`. |
+| Lặp lại sự kiện PIR để chụp Serial Monitor | POST nhận HTTP `200` với `entry_id=3` lúc 23:50:32. Lần gửi định kỳ kế tiếp lưu `entry_id=4` với `motion=0` lúc 23:51:32. |
 
-Đối chiếu bản ghi định kỳ qua [API đọc công khai của kênh](https://api.thingspeak.com/channels/3606907/feeds/1.json). Ảnh biểu đồ và ảnh Serial Monitor có bản tin thành công còn thiếu.
+Các mốc trên thuộc ngày 02/12/2026 theo UTC+7 và đến từ nhiều phiên mô phỏng. Chu kỳ 20 giây và khoảng chờ 15 giây được kiểm tra theo đồng hồ mô phỏng. Đối chiếu các bản ghi qua [API đọc công khai của kênh](https://api.thingspeak.com/channels/3606907/feeds.json?results=4).
 
-![Serial Monitor của Wokwi ghi nhận DHT22 đọc lỗi và bỏ qua POST](anh/wokwi-loi-dht22.png)
+**Serial Monitor trên Wokwi** hiển thị POST theo sự kiện PIR, HTTP `200` và `entry_id=3`.
+
+![Mạch Wokwi và Serial Monitor hiển thị POST PIR thành công](anh/wokwi-serial-pir.png)
+
+**Biểu đồ ThingSpeak** hiển thị hai bản ghi đầu tiên, trong đó nhiệt độ tăng từ 24 lên 39,2 °C, độ ẩm tăng từ 40 lên 66% và chuyển động đổi từ 0 sang 1.
+
+![Biểu đồ nhiệt độ, độ ẩm và chuyển động từ ThingSpeak](anh/thingspeak-bieu-do.png)
+
+[Ảnh Serial Monitor của ca DHT22 đọc lỗi và bỏ qua POST](anh/wokwi-loi-dht22.png).
 
 ## Chạy trên Wokwi
 
